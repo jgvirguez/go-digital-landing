@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Digital — Agencia Creativa &amp; Academia Digital (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd0d1cfe18383ff4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0F17',
+        'on-background': '#F8FAFC',
+        'surface': '#0B0F17',
+        'on-surface': '#F8FAFC',
+        'surface-container': '#111827',
+        'surface-container-high': '#172033',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#1E293B',
+        'outline-variant': '#334155',
+        'accent': '#3B82F6',
+        'on-accent': '#0B0F17',
+        'accent-hover': '#60A5FA',
+        'accent-container': '#172554',
+        'on-accent-container': '#DBEAFE',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto">
+
+    <!-- 1. Navigation Bar (Mobile) -->
+    <header class="sticky top-0 z-40 bg-background/95 border-b border-outline">
+      <div class="px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <span class="h-8 px-1.5 py-1 rounded bg-on-surface flex items-center justify-center shrink-0">
+            <img src="https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBKAARIMc3RpdGNoX2ZpbGVzGnAKO3N0aXRjaF91c2VyX3VwbG9hZGVkX2ZpbGVzXzAwMDY2MjBjY2YzOThkMDcwNzNhZTNmOTc4MmNiNWFjEgsSBxDZvtyAwBEYAZIBIwoKcHJvamVjdF9pZBIVQhMxMDA4ODIyOTY4NjE5OTUxNTIw&amp;filename=&amp;opi=89354086" alt="Logotipo de Go Digital" class="h-5 w-auto object-contain block" data-stitch-original-src="3a47daa95a7ca06b===../../uploads/logo-fb23b2.bmp">
+          </span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Go Digital</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <!-- COMPONENT: button-compact -->
+          <a href="#contacto" data-component-id="button-compact" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Contactar</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav-panel" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface border border-outline hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-panel" class="hidden border-t border-outline bg-surface-container px-page-margin py-gutter-md">
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-gutter-sm">
+          <a href="#servicios" class="font-label text-label-lg text-on-surface py-1.5" data-design-text-token="label-lg">Servicios</a>
+          <a href="#cursos" class="font-label text-label-lg text-on-surface py-1.5" data-design-text-token="label-lg">Cursos</a>
+          <a href="#portafolio" class="font-label text-label-lg text-on-surface py-1.5" data-design-text-token="label-lg">Portafolio</a>
+          <a href="#faq" class="font-label text-label-lg text-on-surface py-1.5" data-design-text-token="label-lg">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- 2. Hero Section (Mobile) -->
+      <section class="py-10 px-page-margin border-b border-outline flex flex-col gap-gutter-lg">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-accent-container text-on-accent-container border border-outline-variant w-fit">
+          <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Agencia Creativa &amp; Academia Digital</span>
+        </span>
+
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Hacemos que tu marca destaque y tus ventas escalen
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Producimos fotografía comercial de alto impacto, gestionamos campañas rentables en Meta Ads y formamos creadores digitales con cursos prácticos.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#servicios" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cotizar Servicios</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#cursos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg hover:border-outline-variant transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver Cursos</span>
+          </a>
+        </div>
+
+        <div class="rounded-lg overflow-hidden bg-surface-container border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYOMGr5GRe_rDlmb0BCQUdB84qPHZkcISJ2LUgZDAI2CxMla_KmCbqZPUZbeHkhIJj8_Vkjkg8NPOvevnB75YeQg-sAW1BKBokaq-0sMASPd_i8wxDCQ_xMh89b9NohrKRGNTyUfeGRAf69ACykmOaHuiKrlUY9braSaU0CYbf_awlBDB26RaUk8w2UShjfmGm14BHps8wXt1Skj4QGHiOZUktm_cEaPmQt9tVieOBzJYHMiE" alt="Set de fotografía comercial en Go Digital con iluminación editorial" class="w-full aspect-video object-cover block" data-stitch-original-src="974dc2c2293fe57c===../../images/hero_studio.jpg">
+          <div class="p-gutter-md border-t border-outline flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Producción + Performance</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dirección creativa enfocada en conversión</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">photo_camera</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">4.8x</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ROAS medio</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">+140</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Marcas</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">+2,400</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Alumnos</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Audience Splitter Tabs (Mobile) -->
+      <section class="py-10 px-page-margin bg-surface-container/50 border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Elige tu camino
+          </h2>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Selecciona tu perfil para ver cómo podemos ayudarte.
+          </p>
+        </div>
+
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+          <div role="tablist" aria-label="Segmento de audiencia" class="grid grid-cols-1 gap-gutter-xs p-1.5 rounded-lg bg-surface-container border border-outline">
+            <button role="tab" id="m-tab-empresas" aria-selected="true" aria-controls="m-panel-empresas" tabindex="0" class="audience-tab w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">business_center</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Para Empresas y Negocios</span>
+            </button>
+            <button role="tab" id="m-tab-creadores" aria-selected="false" aria-controls="m-panel-creadores" tabindex="-1" class="audience-tab w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Para Estudiantes y Creadores</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="m-panel-empresas" aria-labelledby="m-tab-empresas" tabindex="0" class="audience-panel flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Contenido visual, pauta y redes sociales delegadas
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Ideal para marcas de e-commerce y servicios que buscan creatividades que conviertan y campañas rentables en Meta Ads.
+            </p>
+            <a href="#servicios" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explorar Servicios</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+
+          <div role="tabpanel" id="m-panel-creadores" aria-labelledby="m-tab-creadores" tabindex="0" hidden class="audience-panel flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Aprende los sistemas reales de nuestra agencia
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Formación práctica en fotografía comercial, Meta Ads y gestión de redes con plantillas y casos reales.
+            </p>
+            <a href="#cursos" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explorar Cursos</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Services Grid (Mobile) -->
+      <section id="servicios" class="py-10 px-page-margin border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-accent" data-design-text-token="label-md">Servicios de Agencia</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Producción y crecimiento para vender
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Service Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <div class="w-10 h-10 rounded-md bg-accent-container text-on-accent-container border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fotografía Comercial y de Producto</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Imágenes editoriales para e-commerce y anuncios de alta conversión.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dirección de arte y moodboard a medida</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Retoque high-end para web y Meta</span>
+              </li>
+            </ul>
+            <button type="button" data-proposal-trigger="Fotografía Comercial y de Producto" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Solicitar propuesta</span>
+            </button>
+          </article>
+
+          <!-- Service Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <div class="w-10 h-10 rounded-md bg-accent-container text-on-accent-container border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">ads_click</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meta Ads &amp; Tráfico Pago</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estrategia de adquisición, testing creativo y escalado rentable.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Embudos, pixel y API de conversiones</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reportes semanales enfocados en ROAS</span>
+              </li>
+            </ul>
+            <button type="button" data-proposal-trigger="Meta Ads &amp; Tráfico Pago" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Solicitar propuesta</span>
+            </button>
+          </article>
+
+          <!-- Service Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <div class="w-10 h-10 rounded-md bg-accent-container text-on-accent-container border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Community Management y Estrategia</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Marca orgánica, guiones de Reels y gestión activa de comunidad.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Calendario editorial y guiones de video</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Moderación de DMs y conversión orgánica</span>
+              </li>
+            </ul>
+            <button type="button" data-proposal-trigger="Community Management y Estrategia Social" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Solicitar propuesta</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Courses Section (Mobile) -->
+      <section id="cursos" class="py-10 px-page-margin bg-surface-container/40 border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-accent" data-design-text-token="label-md">Academia Digital</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Cursos &amp; Masterclasses
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Course 1 -->
+          <article class="flex flex-col rounded-lg bg-surface-container border border-outline overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8Fs3LqqRntZ9FE44J7dRi7lbjvikHzQPAez-YUR3sTboSjXFbC2AR24eCPEvCUTIHceM2Brywe0sDPGqDcY6HommHEPVHeP7odSMntVh4vf8y9KMZFAOaIs9SuqpFgdimPGHKRTsi22wsqKCDp9-YpkEgYSwimBhw_VHkb6_w1SfKyBwrokJ7_Tojio7M0hkhaElx8S1fVLm5cHWRktru8ER22c6Az1IppdA5t410_lQK8bdo" alt="Taller de fotografía comercial" class="w-full aspect-video object-cover block border-b border-outline" data-stitch-original-src="0cfab6b7b19018ae===../../images/course_photo.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-sm tabular-nums" data-design-text-token="label-sm">6 semanas</span>
+                <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Intermedio</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fotografía Comercial &amp; Iluminación</h3>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">done</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Esquemas de luz con 1 y 2 flashes</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">done</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Retoque en Photoshop y Capture One</span>
+                </li>
+              </ul>
+              <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-md">
+                <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">$189 USD</span>
+                <button type="button" data-enroll-trigger="Fotografía Comercial" class="px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Inscribirme</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Course 2 -->
+          <article class="flex flex-col rounded-lg bg-surface-container border border-outline overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTOQa133gYF3RC8lyJrwkp8i-k4m2dQzvecpGq-XI2_H1zt8XVCL2_EtbMmVbtsKb2bS_AvM1h552gg_UpzDCNakgE1gvE4POxOwBPkZmlpDp_pnlNJwm6BvysQ1B7tJtg-_uOhq9-xBv1iL81wCxsQ2t2k7bVP3XdUKSbeeXCqYVeFHC_p1QqZC4tz8u1N-31nQWJu4dXvtRiYpKF12TpPvXFk03BleZGkIk2Dm8s0OWgKA" alt="Curso de Meta Ads" class="w-full aspect-video object-cover block border-b border-outline" data-stitch-original-src="411395964242d372===../../images/course_ads.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-sm tabular-nums" data-design-text-token="label-sm">8 semanas</span>
+                <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Avanzado</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meta Ads &amp; Escalado Rentable</h3>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">done</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estructuras CBO/ABO y testing creativo</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">done</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Plantillas y calculadora de ROAS</span>
+                </li>
+              </ul>
+              <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-md">
+                <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">$249 USD</span>
+                <button type="button" data-enroll-trigger="Meta Ads &amp; Escalado Rentable" class="px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Inscribirme</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Course 3 -->
+          <article class="flex flex-col rounded-lg bg-surface-container border border-outline overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAryg3VYm1gqxQGAo9mgRT04em4O54RqiBxKhPvWyrLNDWklp3zKx1uDerLNbpQfkHN1XsTAd99QKiSwMMzyzZEl60vHi5vzVGPHIFw4XuggWZZyI695R35D0SYGcYvxe4iDW4IeUACozbfr6yOeEKyKhTwuzqmQZkXr1NHqvoXtwWhtappGYKmmoTI4DZWemTKCnSuNecJ24FPoHFT_GWTHPc94I0WMhrMv8ZuQ_1RB-bZ7Db5__-cxG2i" alt="Curso de Community Management" class="w-full aspect-video object-cover block border-b border-outline" data-stitch-original-src="4029e85b17be7db6===../../images/portfolio_fashion.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 semanas</span>
+                <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Inicial</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Social Media &amp; Community Pro</h3>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">done</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Contenido vertical y hooks virales</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">done</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cómo cotizar retainers mensuales</span>
+                </li>
+              </ul>
+              <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-md">
+                <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">$159 USD</span>
+                <button type="button" data-enroll-trigger="Social Media &amp; Community Pro" class="px-4 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Inscribirme</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Portfolio (Mobile) -->
+      <section id="portafolio" class="py-10 px-page-margin border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-accent" data-design-text-token="label-md">Portafolio &amp; Resultados</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Métricas reales
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article class="flex flex-col rounded-lg bg-surface-container border border-outline overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0zavyWSmCqDvDMP1DhyWRgffLHF8OUgyP7ZhTzvSKf5Y7omkKsVG0f23M6ws7z-MCYiySwBB0FTmN2mepJs9cUJs7arhVBJI3aYZg_UmLkkVNK64sh4qDChhlyh11Dn0GsTCsHSFGtVQMzco3qcaAIPX69X0P84Zu2kB-cX3SHzKVtzun6b9bo2SCJwukhkyX0eJK6bTDg3RcxL5-T-DUDcyAdAspdnINNlWbN-aSbuEl5NMswkXybxkU1Q" alt="Lumina Skincare" class="w-full aspect-[4/3] object-cover block border-b border-outline" data-stitch-original-src="54dd9b05217699c4===../../images/portfolio_skincare.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lumina Skincare</span>
+                <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">ROAS 4.8x</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fotografía de lanzamiento y campañas dinámicas en Meta Ads.</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col rounded-lg bg-surface-container border border-outline overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAryg3VYm1gqxQGAo9mgRT04em4O54RqiBxKhPvWyrLNDWklp3zKx1uDerLNbpQfkHN1XsTAd99QKiSwMMzyzZEl60vHi5vzVGPHIFw4XuggWZZyI695R35D0SYGcYvxe4iDW4IeUACozbfr6yOeEKyKhTwuzqmQZkXr1NHqvoXtwWhtappGYKmmoTI4DZWemTKCnSuNecJ24FPoHFT_GWTHPc94I0WMhrMv8ZuQ_1RB-bZ7Db5__-cxG2i" alt="Atelier Nómada" class="w-full aspect-[4/3] object-cover block border-b border-outline" data-stitch-original-src="4029e85b17be7db6===../../images/portfolio_fashion.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Atelier Nómada</span>
+                <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+100k seguidores</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dirección editorial y gestión orgánica que multiplicó ventas.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Testimonials (Mobile) -->
+      <section class="py-10 px-page-margin bg-surface-container/40 border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-accent" data-design-text-token="label-md">Testimonios</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Marcas y alumnos
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              “Escalamos nuestra tienda online con un ROAS constante por encima de 4.5x. Las fotos de producto marcaron un antes y un después.”
+            </p>
+            <div class="pt-gutter-sm border-t border-outline">
+              <span class="block font-title text-title-md text-on-surface" data-design-text-token="title-md">Valeria Mendoza</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fundadora, Lumina Skincare</span>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              “El curso de Meta Ads es directo al grano. En dos meses recuperé diez veces el valor de la inscripción.”
+            </p>
+            <div class="pt-gutter-sm border-t border-outline">
+              <span class="block font-title text-title-md text-on-surface" data-design-text-token="title-md">Sebastián Rojas</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Media Buyer &amp; Egresado</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. FAQ (Mobile) -->
+      <section id="faq" class="py-10 px-page-margin border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-accent" data-design-text-token="label-md">Preguntas Frecuentes</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Dudas comunes
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <details class="group rounded-md bg-surface-container border border-outline" open>
+            <summary class="flex items-center justify-between gap-gutter-sm p-gutter-md cursor-pointer list-none">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">¿Trabajan con marcas de otros países?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-surface-enter shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-md pb-gutter-md border-t border-outline/60">
+              <p class="font-body text-body-sm text-on-surface-variant pt-gutter-sm" data-design-text-token="body-sm">
+                Sí, trabajamos con marcas de toda Latinoamérica, España y EE. UU. con envíos directos al estudio.
+              </p>
+            </div>
+          </details>
+
+          <details class="group rounded-md bg-surface-container border border-outline">
+            <summary class="flex items-center justify-between gap-gutter-sm p-gutter-md cursor-pointer list-none">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">¿Los cursos tienen acceso de por vida?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-surface-enter shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-md pb-gutter-md border-t border-outline/60">
+              <p class="font-body text-body-sm text-on-surface-variant pt-gutter-sm" data-design-text-token="body-sm">
+                Sí, incluyen acceso ilimitado en 4K, actualizaciones y certificado digital.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 9. Footer (Mobile) -->
+    <footer id="contacto" class="bg-surface-container border-t border-outline pt-10 pb-24 px-page-margin flex flex-col gap-gutter-lg">
+      <div class="inline-flex items-center gap-gutter-sm">
+        <span class="h-9 px-2 py-1 rounded bg-on-surface flex items-center justify-center shrink-0">
+          <img src="https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBKAARIMc3RpdGNoX2ZpbGVzGnAKO3N0aXRjaF91c2VyX3VwbG9hZGVkX2ZpbGVzXzAwMDY2MjBjY2YzOThkMDcwNzNhZTNmOTc4MmNiNWFjEgsSBxDZvtyAwBEYAZIBIwoKcHJvamVjdF9pZBIVQhMxMDA4ODIyOTY4NjE5OTUxNTIw&amp;filename=&amp;opi=89354086" alt="Logotipo de Go Digital" class="h-6 w-auto object-contain block" data-stitch-original-src="3a47daa95a7ca06b===../../uploads/logo-fb23b2.bmp">
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Go Digital</span>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Agencia creativa de producción comercial, Meta Ads y academia digital.
+      </p>
+
+      <a href="https://wa.me/525500000000" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-accent text-on-accent font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Hablar por WhatsApp</span>
+      </a>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline">
+        <a href="mailto:hola@godigital.co" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">hola@godigital.co</a>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 Go Digital. Todos los derechos reservados.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="action-toast" role="status" aria-live="polite" class="hidden fixed bottom-4 left-4 right-4 z-50 p-gutter-md rounded-md bg-surface-container-high border border-accent text-on-surface flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-accent shrink-0" aria-hidden="true">check_circle</span>
+    <span id="action-toast-text" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"></span>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobilePanel = document.getElementById('mobile-nav-panel');
+      if (mobileToggle && mobilePanel) {
+        mobileToggle.addEventListener('click', function () {
+          const isOpen = !mobilePanel.classList.contains('hidden');
+          mobilePanel.classList.toggle('hidden');
+          mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const tabs = Array.from(document.querySelectorAll('.audience-tab'));
+      const panels = Array.from(document.querySelectorAll('.audience-panel'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('bg-accent', active);
+            t.classList.toggle('text-on-accent', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          const targetId = tab.getAttribute('aria-controls');
+          panels.forEach(function (p) {
+            if (p.id === targetId) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      const toast = document.getElementById('action-toast');
+      const toastText = document.getElementById('action-toast-text');
+      let timer = null;
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.add('hidden'); }, 3500);
+      }
+
+      document.querySelectorAll('[data-proposal-trigger]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Solicitud iniciada para: ' + btn.getAttribute('data-proposal-trigger'));
+        });
+      });
+      document.querySelectorAll('[data-enroll-trigger]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Cupo reservado en: ' + btn.getAttribute('data-enroll-trigger'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Digital — Cotización y Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd0d1cfe18383ff4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0F17',
+        'on-background': '#F8FAFC',
+        'surface': '#0B0F17',
+        'on-surface': '#F8FAFC',
+        'surface-container': '#111827',
+        'surface-container-high': '#172033',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#1E293B',
+        'outline-variant': '#334155',
+        'accent': '#3B82F6',
+        'on-accent': '#0B0F17',
+        'accent-hover': '#60A5FA',
+        'accent-container': '#172554',
+        'on-accent-container': '#DBEAFE',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Contextual Task-Flow Header -->
+    <header class="border-b border-outline bg-background">
+      <div class="max-w-5xl mx-auto px-page-margin md:px-12 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Volver al inicio</span>
+        </a>
+
+        <div class="inline-flex items-center gap-gutter-sm">
+          <span class="h-9 px-2 py-1 rounded bg-on-surface flex items-center justify-center shrink-0">
+            <img src="https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBKAARIMc3RpdGNoX2ZpbGVzGnAKO3N0aXRjaF91c2VyX3VwbG9hZGVkX2ZpbGVzXzAwMDY2MjBjY2YzOThkMDcwNzNhZTNmOTc4MmNiNWFjEgsSBxDZvtyAwBEYAZIBIwoKcHJvamVjdF9pZBIVQhMxMDA4ODIyOTY4NjE5OTUxNTIw&amp;filename=&amp;opi=89354086" alt="Logotipo de Go Digital" class="h-6 w-auto object-contain block" data-stitch-original-src="3a47daa95a7ca06b===../../uploads/logo-fb23b2.bmp">
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Go Digital</span>
+        </div>
+
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">lock</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Proceso seguro SSL</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-12 md:py-16">
+      <div class="max-w-5xl mx-auto px-page-margin md:px-12 flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Finaliza tu inscripción o solicita una propuesta
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Selecciona si deseas acceder de inmediato a un curso de la academia o recibir una cotización personalizada para tu marca.
+          </p>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-xl">
+          <div role="tablist" aria-label="Tipo de solicitud" class="inline-flex flex-wrap items-center gap-gutter-sm p-1.5 rounded-full bg-surface-container border border-outline w-fit">
+            <button role="tab" id="tab-course" aria-selected="true" aria-controls="panel-course" tabindex="0" class="flow-tab inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Inscribirme a un Curso</span>
+            </button>
+            <button role="tab" id="tab-quote" aria-selected="false" aria-controls="panel-quote" tabindex="-1" class="flow-tab inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">business_center</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cotizar Servicios</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Course Checkout -->
+          <div role="tabpanel" id="panel-course" aria-labelledby="tab-course" tabindex="0" class="flow-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <form id="course-checkout-form" class="lg:col-span-7 flex flex-col gap-gutter-xl p-gutter-xl rounded-lg bg-surface-container border border-outline">
+              <div class="flex flex-col gap-gutter-md">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1. Elige tu programa</h2>
+                <div class="flex flex-col gap-gutter-sm">
+                  <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-background border border-outline hover:border-outline-variant cursor-pointer">
+                    <span class="flex items-center gap-gutter-sm">
+                      <input type="radio" name="course" value="Meta Ads &amp; Escalado Rentable" data-price="249" checked class="text-accent bg-surface-container border-outline-variant focus:ring-accent">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Meta Ads &amp; Escalado Rentable</span>
+                    </span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">$249 USD</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-background border border-outline hover:border-outline-variant cursor-pointer">
+                    <span class="flex items-center gap-gutter-sm">
+                      <input type="radio" name="course" value="Fotografía Comercial &amp; Iluminación" data-price="189" class="text-accent bg-surface-container border-outline-variant focus:ring-accent">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fotografía Comercial &amp; Iluminación</span>
+                    </span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">$189 USD</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-background border border-outline hover:border-outline-variant cursor-pointer">
+                    <span class="flex items-center gap-gutter-sm">
+                      <input type="radio" name="course" value="Social Media &amp; Community Pro" data-price="159" class="text-accent bg-surface-container border-outline-variant focus:ring-accent">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Social Media &amp; Community Pro</span>
+                    </span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">$159 USD</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-outline">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2. Tus datos de acceso</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="c-name" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Nombre completo</label>
+                    <input id="c-name" type="text" required placeholder="Ej. Mariana López" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="c-email" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Correo electrónico</label>
+                    <input id="c-email" type="email" required placeholder="tu@correo.com" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent">
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-outline">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3. Método de pago</h2>
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="c-card" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Número de tarjeta</label>
+                    <input id="c-card" type="text" required placeholder="4242 •••• •••• 4242" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant tabular-nums focus:border-accent focus:ring-1 focus:ring-accent">
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <label for="c-exp" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Vencimiento</label>
+                      <input id="c-exp" type="text" required placeholder="MM / AA" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant tabular-nums focus:border-accent focus:ring-1 focus:ring-accent">
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <label for="c-cvc" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">CVC</label>
+                      <input id="c-cvc" type="text" required placeholder="123" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant tabular-nums focus:border-accent focus:ring-1 focus:ring-accent">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Order Summary -->
+            <aside class="lg:col-span-5 flex flex-col gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container border border-outline">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Resumen de inscripción</h2>
+
+              <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <span id="summary-course-name" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Meta Ads &amp; Escalado Rentable</span>
+                  <span id="summary-course-price" class="font-label text-label-lg text-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">$249 USD</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Acceso de por vida + plantillas</span>
+                  <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Incluido</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Total a pagar</span>
+                <span id="summary-total" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$249 USD</span>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" form="course-checkout-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span id="pay-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Pagar $249 USD</span>
+              </button>
+
+              <div class="flex items-start gap-gutter-sm pt-gutter-sm border-t border-outline">
+                <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">verified_user</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Acceso inmediato al completar el pago. Garantía de devolución de 7 días sin preguntas.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Panel 2: Service Quote Request -->
+          <div role="tabpanel" id="panel-quote" aria-labelledby="tab-quote" tabindex="0" hidden class="flow-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <form id="service-quote-form" class="lg:col-span-7 flex flex-col gap-gutter-xl p-gutter-xl rounded-lg bg-surface-container border border-outline">
+              <div class="flex flex-col gap-gutter-md">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1. Servicios de interés</h2>
+                <div class="flex flex-col gap-gutter-sm">
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-background border border-outline hover:border-outline-variant cursor-pointer">
+                    <input type="checkbox" name="service" value="Fotografía Comercial y de Producto" checked class="rounded text-accent bg-surface-container border-outline-variant focus:ring-accent">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fotografía Comercial y de Producto</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-background border border-outline hover:border-outline-variant cursor-pointer">
+                    <input type="checkbox" name="service" value="Meta Ads &amp; Tráfico Pago" class="rounded text-accent bg-surface-container border-outline-variant focus:ring-accent">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Meta Ads &amp; Tráfico Pago (Facebook/Instagram)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-background border border-outline hover:border-outline-variant cursor-pointer">
+                    <input type="checkbox" name="service" value="Community Management y Estrategia Social" class="rounded text-accent bg-surface-container border-outline-variant focus:ring-accent">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Community Management y Estrategia Social</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-outline">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2. Datos de tu marca</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="q-name" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tu nombre</label>
+                    <input id="q-name" type="text" required placeholder="Ej. Carlos Méndez" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="q-brand" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Marca o empresa</label>
+                    <input id="q-brand" type="text" required placeholder="Ej. Lumina Skincare" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="q-email" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Correo o WhatsApp</label>
+                    <input id="q-email" type="text" required placeholder="contacto@tumarca.com" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="q-budget" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Presupuesto mensual</label>
+                    <select id="q-budget" class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+                      <option value="500-1500">$500 – $1,500 USD</option>
+                      <option value="1500-3500">$1,500 – $3,500 USD</option>
+                      <option value="3500+">+$3,500 USD</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="q-notes" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Cuéntanos sobre tus objetivos</label>
+                  <textarea id="q-notes" rows="3" placeholder="Ej. Lanzamiento de nueva línea de productos en 4 semanas..." class="px-4 py-2.5 rounded bg-background border border-outline text-on-surface placeholder-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent"></textarea>
+                </div>
+              </div>
+            </form>
+
+            <aside class="lg:col-span-5 flex flex-col gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container border border-outline">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Qué incluye tu propuesta</h2>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auditoría breve de tu cuenta y contenido actual</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Plan de entregables y cronograma a 90 días</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Llamada de diagnóstico de 20 min sin costo</span>
+                </li>
+              </ul>
+
+              <button type="submit" form="service-quote-form" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Enviar solicitud de propuesta</span>
+              </button>
+
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Tiempo estimado de respuesta: menos de 24 horas hábiles.
+              </p>
+            </aside>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="flow-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 max-w-sm p-gutter-md rounded-md bg-surface-container-high border border-accent text-on-surface flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-accent shrink-0" aria-hidden="true">check_circle</span>
+    <span id="flow-toast-text" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"></span>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.flow-tab'));
+      const panels = Array.from(document.querySelectorAll('.flow-panel'));
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('bg-accent', active);
+            t.classList.toggle('text-on-accent', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          const targetId = tab.getAttribute('aria-controls');
+          panels.forEach(function (p) {
+            if (p.id === targetId) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      const courseRadios = Array.from(document.querySelectorAll('input[name="course"]'));
+      const nameEl = document.getElementById('summary-course-name');
+      const priceEl = document.getElementById('summary-course-price');
+      const totalEl = document.getElementById('summary-total');
+      const payBtnEl = document.getElementById('pay-btn-label');
+
+      courseRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          const price = radio.getAttribute('data-price');
+          if (nameEl) nameEl.textContent = radio.value;
+          if (priceEl) priceEl.textContent = '$' + price + ' USD';
+          if (totalEl) totalEl.textContent = '$' + price + ' USD';
+          if (payBtnEl) payBtnEl.textContent = 'Pagar $' + price + ' USD';
+        });
+      });
+
+      const toast = document.getElementById('flow-toast');
+      const toastText = document.getElementById('flow-toast-text');
+      let timer = null;
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.add('hidden'); }, 4500);
+      }
+
+      const courseForm = document.getElementById('course-checkout-form');
+      if (courseForm) {
+        courseForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          showToast('¡Inscripción confirmada! Enviamos tus accesos a tu correo.');
+        });
+      }
+
+      const quoteForm = document.getElementById('service-quote-form');
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          showToast('Solicitud recibida. Nuestro equipo te contactará en menos de 24 h.');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

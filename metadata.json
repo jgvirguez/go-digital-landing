@@ -1,0 +1,6 @@
+{
+  "name": "Go Digital",
+  "description": "Agencia creativa de fotografía comercial, Meta Ads y academia digital con cursos prácticos para marcas y creadores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

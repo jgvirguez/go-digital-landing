@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #09090B;
+  --color-on-background: #FAFAFA;
+  --color-surface: #09090B;
+  --color-on-surface: #FAFAFA;
+  --color-surface-container: #121215;
+  --color-surface-container-high: #1C1C21;
+  --color-on-surface-variant: #A1A1AA;
+  --color-outline: #27272A;
+  --color-outline-variant: #3F3F46;
+  --color-accent: #FFFFFF;
+  --color-on-accent: #09090B;
+  --color-accent-hover: #E4E4E7;
+  --color-accent-container: #27272A;
+  --color-on-accent-container: #F4F4F5;
+  --color-success: #E4E4E7;
+  --color-on-success: #09090B;
+  --color-warning: #D4D4D8;
+  --color-on-warning: #09090B;
+  --color-error: #EF4444;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-body);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
